@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { CopyMore } from "../lib/copyMore";
 import type { CopyExtra } from "../lib/copyExtra";
 import { calculateFitr, FITR_RULES } from "../lib/fitr";
-import { EXTRA_RULES, calculateFidya, calculateKaffara, calculateMahr, calculateQurbani, calculateQaza, type FidyaKind, type KaffaraKind } from "../lib/extras";
+import { EXTRA_RULES, calculateFidya, calculateKaffara, calculateQurbani, calculateQaza, type FidyaKind, type KaffaraKind } from "../lib/extras";
 import { parseAmount, sanitizeDecimal } from "../lib/numbers";
 import { Field, Choice, Tile, Note, Actions, ResultBox } from "./calcUi";
 
@@ -111,38 +111,7 @@ export function KaffaraCalc({ t, x, money }: { t: CopyMore; x: CopyExtra; money:
   );
 }
 
-/* ------------------------------- Mahr ------------------------------ */
-export function MahrCalc({ t, x, money }: { t: CopyMore; x: CopyExtra; money: Money }) {
-  const [silver, setSilver] = useState("");
-  const [agreed, setAgreed] = useState("");
-  const [go, setGo] = useState(false);
-  const res = go ? calculateMahr({ silverPricePerGram: parseAmount(silver), agreedMahr: parseAmount(agreed) }) : null;
-  return (
-    <div className="space-y-5">
-      <Field label={x.silverPrice} value={silver} setValue={(v) => { setSilver(sanitizeDecimal(v)); setGo(false); }} prefix="₹" error={res?.status === "invalid" ? x.errPrice : undefined} />
-      <Field label={x.agreedMahr} value={agreed} setValue={(v) => { setAgreed(sanitizeDecimal(v)); setGo(false); }} prefix="₹" />
-      <Actions t={t} onCalc={() => setGo(true)} onReset={() => { setSilver(""); setAgreed(""); setGo(false); }} />
-      {res && res.status === "ok" && (
-        <ResultBox t={t} title={x.mahrTitle}
-          lines={[`${x.minMahr}: ${money(res.minValue)} (${num(res.minGrams)} g)`, `${x.fatimi}: ${money(res.fatimiValue)} (${num(res.fatimiGrams)} g)`]}
-          how={[
-            { label: x.minMahr, formula: `${EXTRA_RULES.minMahrDirham} × ${EXTRA_RULES.dirhamSilverGrams} g = ${num(res.minGrams)} g → × ${money(parseAmount(silver))} = ${money(res.minValue)}` },
-            { label: x.fatimi, formula: `${EXTRA_RULES.fatimiMithqal} × ${EXTRA_RULES.mithqalGrams} g = ${num(res.fatimiGrams)} g → × ${money(parseAmount(silver))} = ${money(res.fatimiValue)}` }
-          ]}>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <Tile label={`${x.minMahr} · ${num(res.minGrams)} g ${x.grams}`} value={money(res.minValue)} />
-            <Tile strong label={`${x.fatimi} · ${num(res.fatimiGrams)} g ${x.grams}`} value={money(res.fatimiValue)} />
-          </div>
-          <div className="mt-3 space-y-2">
-            {res.agreed === "above_min" && <Note>{x.mahrAbove}</Note>}
-            {res.agreed === "below_min" && <Note tone="warn">{x.mahrBelow}</Note>}
-            <Note>{x.mahrNote}</Note>
-          </div>
-        </ResultBox>
-      )}
-    </div>
-  );
-}
+export { MahrCalc } from "./MahrCalc";
 
 /* ------------------------------ Qurbani ---------------------------- */
 export function QurbaniCalc({ t, x, money }: { t: CopyMore; x: CopyExtra; money: Money }) {
