@@ -161,8 +161,8 @@ export function MoreCalculators({ lang, money }: Props) {
   const [sub, setSub] = useState<Id>("ushr");
   const chips: { id: Id; text: string }[] = [
     { id: "ushr", text: t.chipUshr }, { id: "fitr", text: t.chipFitr },
-    { id: "fidya", text: t.chipFidya }, { id: "kaffara", text: t.chipKaffara },
-    { id: "mahr", text: x.chipMahr }, { id: "qurbani", text: x.chipQurbani }, { id: "qaza", text: x.chipQaza }, { id: "weight", text: copyWeights[lang].chip }, { id: "land", text: copyLand[lang].chip }
+    // Hidden until each ruling is checked against the books: fidya, kaffara, qurbani, qaza (code kept in ExtraCalculators).
+    { id: "mahr", text: x.chipMahr }, { id: "weight", text: copyWeights[lang].chip }, { id: "land", text: copyLand[lang].chip }
   ];
   const meta: Record<Id, { title: string; sub: string; icon: ReactNode }> = {
     ushr: { title: t.ushrTitle, sub: t.ushrSub, icon: <Sprout size={24} /> },
