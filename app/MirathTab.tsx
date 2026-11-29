@@ -5,6 +5,7 @@ import { parseAmount, sanitizeDecimal } from "../lib/numbers";
 import { MirathResultView } from "./MirathResult";
 import { MirathIkhtilaf } from "./MirathIkhtilaf";
 import { TakharujPanel } from "./TakharujPanel";
+import { ZawilArhamPanel } from "./ZawilArhamPanel";
 import { bothQauls, masudAllowed } from "../lib/ikhtilaf";
 import { SaveCase } from "./AccountSheet";
 import { fracText } from "../lib/mirath";
@@ -29,7 +30,7 @@ export function MirathResultScreen({ c }: { c: HomeCtx }) {
             <div className="overflow-hidden rounded-3xl bg-white shadow-soft ring-1 ring-slate-900/5">
               <div className="p-3 md:p-7 print:p-0">
                 <button type="button" onClick={() => setMirathResult(null)} className="mb-2 flex w-full items-center justify-center gap-2 rounded-xl border border-deen/20 bg-white px-4 py-2 text-sm font-extrabold text-deen transition hover:bg-emerald-50 print:hidden"><ChevronDown size={17} className="rotate-90"/>{RT[lang].back}</button>
-                <div ref={mirathRef} className="scroll-mt-[4.5rem]"><MirathResultView result={mirathResult} t2={t2} money={money} distributable={remainingForHeirs} heirLabel={heirLabel} onPrint={printReport} onReset={resetMirath} printLabel={t.report} gold={gold} silver={silver} kafirSon={heirs.kafirSon || 0} masud={ibnMasud}/>
+                <div ref={mirathRef} className="scroll-mt-[4.5rem]">{mirathResult.unsupported === "zawil_arham" ? <ZawilArhamPanel lang={lang} heirs={heirs} heirLabel={heirLabel as any} money={money} distributable={remainingForHeirs} fallback={t2.unsupportedArham} /> : <MirathResultView result={mirathResult} t2={t2} money={money} distributable={remainingForHeirs} heirLabel={heirLabel} onPrint={printReport} onReset={resetMirath} printLabel={t.report} gold={gold} silver={silver} kafirSon={heirs.kafirSon || 0} masud={ibnMasud}/>}
                 <SaveCase lang={lang} kind="mirath" title={t.mirath} lines={[`${t.estate}: ${money(estateNum)}`, `${t.remaining}: ${money(remainingForHeirs)}`, ...mirathResult.rows.filter(r => r.status === "inherits").map(r => `${heirLabel(r.key)} ×${r.count}: ${fracText(r.share)} (${r.parts}/${mirathResult.tashih}) = ${money(remainingForHeirs * (r.share.n / r.share.d))}`)]}/></div>
                 {(() => { const bq = bothQauls(gender, heirs as any); return bq ? <div className="mt-3"><MirathIkhtilaf lang={lang} both={bq} masudPicked={ibnMasud && !!bq.masud} pick={pickQaul} heirLabel={heirLabel as any} /></div> : null; })()}
                 <TakharujPanel lang={lang} result={mirathResult} heirLabel={heirLabel as any} money={money} distributable={remainingForHeirs} />
