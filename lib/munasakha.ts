@@ -63,7 +63,7 @@ function solve(m: MasalaDef) {
     const rows = r.rows.filter((y: any) => y.status === "inherits");
     const sp = rows.find((y: any) => y.key === "husband" || y.key === "wives");
     const others = rows.filter((y: any) => y !== sp);
-    if (sp && others.length > 0 && others.every((y: any) => y.radd) && m.members.length === rows.reduce((a: number, y: any) => a + y.count, 0) && rows.every((y: any) => y.count === 1 || y === sp)) {
+    if (sp && others.length > 0 && others.every((y: any) => y.radd) && m.members.length === rows.reduce((a: number, y: any) => a + y.count, 0)) {
       const fq = (q: string) => { const [a, b] = q.split("/"); return [BigInt(a), BigInt(b || "1")] as [bigint, bigint]; };
       const sf = fq(sp.reasons.find((q: any) => q.fard)?.fard || "0/1");
       const A = sf[1], spn = sf[0], baqi = A - spn;
@@ -73,7 +73,7 @@ function solve(m: MasalaDef) {
       if (baqi > BigInt(0) && Bp > BigInt(0) && spn > BigInt(0)) {
         const g = gcd(baqi, Bp); const rel = baqi === Bp ? "tamathul" : g > BigInt(1) ? "tawafuq" : "tabayun";
         const zSp = Bp / g, zOt = baqi / g; const total = A * zSp;
-        const ok = total === BigInt(r.tashih) && sp.perHeadParts !== undefined && BigInt(sp.perHeadParts) === spn * zSp && others.every((y: any, i: number) => BigInt(y.perHeadParts) === sh[i] * zOt);
+        const ok = total === BigInt(r.tashih) && sp.perHeadParts !== undefined && BigInt(sp.perHeadParts) * BigInt(sp.count) === spn * zSp && others.every((y: any, i: number) => BigInt(y.perHeadParts) * BigInt(y.count) === sh[i] * zOt);
         if (ok) radd = { A, sp: spn, baqi, B: L, Bp, rel, g, zSp, zOt, total };
       }
     }
