@@ -597,3 +597,4 @@ export function calculateMirath(gender: Gender, counts: Counts, opts: MirathOpti
     status: "ok", errors: [], unsupported: null, rows,
     asl: outAsl, awl, raddBase, baseNumber: outBase, mazrub, tashih: outTashih, notes, blocked: blockedObj
   };
+}
