@@ -3,6 +3,7 @@
 import { Letterhead, ResultSheet } from "./ResultSheet";
 import { MUN } from "./MunasakhaText";
 import { BK } from "./MunasakhaBook";
+import { termOf, raddHead } from "./MunasakhaTerms";
 import type { Lang, HeirKey } from "../lib/heirs";
 import type { MunResult } from "../lib/munasakha";
 
@@ -24,12 +25,16 @@ export function MunView(props: Props) {
   // The book writes, under each heir, his siham, then the product after this masala's multiplier, then after every later multiplier (e.g. 2 / 4 / 16).
   // A person who dies in a later batn keeps only his boxed share in this batn (the book ends his line where he dies); living heirs carry the full multiplier line.
   const diesLater = (k: number, id: string) => !!(res && res.ok && res.steps.some((x) => x.index > k && x.dead === id));
-  const boxOf = (st: any, p: { id: string; parts: bigint; asaba: boolean; fard: string | null }): string[] => {
-    const rd = st.radd as any;
-    if (!p.asaba && p.fard) { const [a, b] = p.fard.split("/"); const n = BigInt(a), d = BigInt(b || "1");
-      if (rd) { if (st.per[0] && p.fard && rd.sp !== undefined && st.per.some((q: any) => q.id === p.id && (q.key === "husband" || q.key === "wives"))) return [String(rd.sp), String(rd.A)]; return [String((n * rd.B) / d), String(rd.B)]; }
-      return [String(n), String(d)]; }
-    return [String(p.parts), String(st.tasheeh)];
+  // Boxed number(s) of a person who dies in a later batn: his siham, and (where this batn multiplies it) the product, e.g. 3 / 9 or 1 / 3.
+  const radN = (st: any, p: any): bigint => {
+    const rd = st.radd; if (!rd) return p.parts;
+    if (p.key === "husband" || p.key === "wives") return rd.sp;
+    if (p.fard) { const [a, b] = String(p.fard).split("/"); return (BigInt(a) * rd.B) / BigInt(b || "1"); }
+    return p.parts;
+  };
+  const boxOf = (st: any, p: any): string[] => {
+    if (st.index === 1) { const n = radN(st, p); return n === p.parts ? [String(p.parts)] : [String(n), String(p.parts)]; }
+    const z = st.zarbSecond as bigint; return z === BigInt(1) ? [String(p.parts)] : [String(p.parts), String(p.parts * z)];
   };
   const chainOf = (k: number, parts: bigint): string[] => {
     const st = res && res.ok ? res.steps : []; const out = [String(parts)]; let v = parts;
@@ -57,18 +62,18 @@ export function MunView(props: Props) {
           const label = (p: { key: HeirKey; asaba: boolean; fard: string | null; code: string | null }) => p.code === "mother_third_remainder" ? bk.thirdOfRest : p.asaba ? bk.asabaW : bk.frac(p.fard);
           return <div key={s.index} className="mt-3 rounded-2xl border border-slate-300 bg-white p-3 text-xs text-slate-700 print:mt-1 print:break-inside-avoid print:p-1.5">
             <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 border-b-2 border-deen pb-1 text-deen">
-              <span className="text-sm font-extrabold">{bk.batn(s.index)}: {bk.first} {s.dead ? nameOf(s.dead) : firstName} <span className="font-bold">· {bk.masala} {s.asl}{s.awl ? ` → ${s.awl}` : ""}{String(s.tasheeh) !== String(s.asl) ? ` → ${String(s.tasheeh)}` : ""}</span></span>
-              <span className="text-center text-xs font-bold">{s.index > 1 ? `( ${relTxt} )` : ""}</span>
+              <span className="text-sm font-extrabold">{bk.batn(s.index)}: {bk.first} {s.dead ? nameOf(s.dead) : firstName} <span className="font-bold">· {bk.masala} {s.radd ? String(s.radd.A) : s.asl}{s.awl ? ` → ${s.awl}` : ""}{String(s.tasheeh) !== String(s.asl) ? ` → ${String(s.tasheeh)}` : ""}</span></span>
+              <span className="text-center text-xs font-bold">{s.index > 1 ? `( ${relTxt} )` : s.radd ? raddHead(lang, String(s.radd.baqi), String(s.radd.Bp), String(s.radd.B)) : ""}</span>
               <span className="text-xs font-bold" dir="ltr" style={{ textAlign: lang === "ur" ? "left" : "right" }}>{s.index > 1 ? <>{nameOf(s.dead!)} {bk.maa} {String(s.mafiyad)}</> : res.steps.length > 1 ? res.steps.map((x) => String(x.mablagh)).filter((v, i, a) => i === 0 || v !== a[i - 1]).join(" → ") : ""}</span>
             </div>
             {s.index > 1 && <div className="mt-1 text-center text-[11px] text-slate-500" dir="ltr">{t.zFirst}: ×{String(s.zarbFirst)} · {t.zSecond}: ×{String(s.zarbSecond)} → {String(s.mablagh)}</div>}
             {s.radd && <div className="mt-2 rounded-lg bg-amber-50 p-2 text-[11px] leading-5 text-amber-900">{bk.radd({ A: String(s.radd.A), sp: String(s.radd.sp), baqi: String(s.radd.baqi), B: String(s.radd.B), Bp: String(s.radd.Bp), rel: bk.raddRel[s.radd.rel], zSp: String(s.radd.zSp), zOt: String(s.radd.zOt), total: String(s.radd.total) })}</div>}
             <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-2">{s.per.map((p) => <div key={p.id} className="rounded-xl border border-slate-200 bg-emerald-50/50 p-2 text-center">
-              <div className="font-extrabold">{nameOf(p.id)}</div>
+              <div className="font-extrabold"><span className="text-slate-600">{termOf(p.key, lang)}</span> ({nameOf(p.id)})</div>
               <div className="text-[11px] text-slate-500">{label(p)}{p.fard && !p.asaba && p.code !== "mother_third_remainder" ? <span dir="ltr"> ({p.fard})</span> : null}</div>
               {diesLater(s.index, p.id)
                 ? <div className="mx-auto mt-1 inline-flex min-w-[40px] flex-col rounded-lg border-2 border-deen px-2 font-extrabold text-deen" dir="ltr">{boxOf(s, p).map((v, i, a) => <span key={i} className={`block text-center ${i < a.length - 1 ? "border-b border-deen" : ""}`}>{v}</span>)}</div>
-                : <div className="mx-auto mt-1 inline-flex min-w-[40px] flex-col font-extrabold text-deen" dir="ltr">{chainOf(s.index, p.parts).map((v, i, a) => <span key={i} className={`block text-center ${i < a.length - 1 ? "border-b border-deen/60" : ""}`}>{v}</span>)}</div>}
+                : <div className="mx-auto mt-1 inline-flex min-w-[40px] flex-col font-extrabold text-deen" dir="ltr">{(s.index === 1 && s.radd && radN(s, p) !== p.parts ? [String(radN(s, p))] : []).concat(chainOf(s.index, p.parts)).map((v, i, a) => <span key={i} className={`block text-center ${i < a.length - 1 ? "border-b border-deen/60" : ""}`}>{v}</span>)}</div>}
             </div>)}</div>
           </div>;
         })}
@@ -83,4 +88,4 @@ export function MunView(props: Props) {
     </div>}
 
   </>;
-            }
+}
