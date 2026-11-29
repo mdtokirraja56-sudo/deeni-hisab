@@ -583,8 +583,17 @@ export function calculateMirath(gender: Gender, counts: Counts, opts: MirathOpti
     rows.push({ key, count: cnt, status: "inherits", blockedBy: [], reasons, share: keyShare, parts: keyParts, perHeadParts: keyParts / cnt, perHeadShare: div(keyShare, frac(cnt, 1)), radd });
   }
 
+    // Book: when only asaba inherit (e.g. 3 sons), the masala is just the number of heads (3), not 6.
+  let outAsl = aslOut, outBase = baseNumber, outTashih = tashih;
+  if (asabaOnlyAll) {
+    const live = rows.filter((x) => x.status === "inherits");
+    let G = 0; for (const x of live) G = gcd(G, x.perHeadParts);
+    if (G > 1 && outTashih % G === 0 && outBase % G === 0 && outAsl % G === 0) {
+      for (const x of live) { x.parts = x.parts / G; x.perHeadParts = x.parts / x.count; }
+      outTashih /= G; outBase /= G; outAsl /= G;
+    }
+  }
   return {
     status: "ok", errors: [], unsupported: null, rows,
-    asl: aslOut, awl, raddBase, baseNumber, mazrub, tashih, notes, blocked: blockedObj
+    asl: outAsl, awl, raddBase, baseNumber: outBase, mazrub, tashih: outTashih, notes, blocked: blockedObj
   };
-}
