@@ -6,6 +6,7 @@ import { MirathResultView } from "./MirathResult";
 import { MirathIkhtilaf } from "./MirathIkhtilaf";
 import { TakharujPanel } from "./TakharujPanel";
 import { ZawilArhamPanel } from "./ZawilArhamPanel";
+import { MirathNotes } from "./MirathNotes";
 import { bothQauls, masudAllowed } from "../lib/ikhtilaf";
 import { SaveCase } from "./AccountSheet";
 import { fracText } from "../lib/mirath";
@@ -33,6 +34,7 @@ export function MirathResultScreen({ c }: { c: HomeCtx }) {
                 <div ref={mirathRef} className="scroll-mt-[4.5rem]">{mirathResult.unsupported === "zawil_arham" ? <ZawilArhamPanel lang={lang} heirs={heirs} heirLabel={heirLabel as any} money={money} distributable={remainingForHeirs} fallback={t2.unsupportedArham} /> : <MirathResultView result={mirathResult} t2={t2} money={money} distributable={remainingForHeirs} heirLabel={heirLabel} onPrint={printReport} onReset={resetMirath} printLabel={t.report} gold={gold} silver={silver} kafirSon={heirs.kafirSon || 0} masud={ibnMasud}/>}
                 <SaveCase lang={lang} kind="mirath" title={t.mirath} lines={[`${t.estate}: ${money(estateNum)}`, `${t.remaining}: ${money(remainingForHeirs)}`, ...mirathResult.rows.filter(r => r.status === "inherits").map(r => `${heirLabel(r.key)} ×${r.count}: ${fracText(r.share)} (${r.parts}/${mirathResult.tashih}) = ${money(remainingForHeirs * (r.share.n / r.share.d))}`)]}/></div>
                 {(() => { const bq = bothQauls(gender, heirs as any); return bq ? <div className="mt-3"><MirathIkhtilaf lang={lang} both={bq} masudPicked={ibnMasud && !!bq.masud} pick={pickQaul} heirLabel={heirLabel as any} /></div> : null; })()}
+                <MirathNotes lang={lang} />
                 <TakharujPanel lang={lang} result={mirathResult} heirLabel={heirLabel as any} money={money} distributable={remainingForHeirs} />
                 <details className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-950 print:hidden"><summary className="cursor-pointer text-sm font-extrabold">{t.sumEstate}</summary>
                   <p className="text-xs">{t.sumEstate}: {money(estateNum)} · {t.gold}: {gold || "0"} · {t.silver}: {silver || "0"} · {heirTotal} {t.sumHeirs}</p>
