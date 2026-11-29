@@ -28,9 +28,11 @@ export function MunView(props: Props) {
   // Boxed number(s) of a person who dies in a later batn: his siham, and (where this batn multiplies it) the product, e.g. 3 / 9 or 1 / 3.
   const radN = (st: any, p: any): bigint => {
     const rd = st.radd; if (!rd) return p.parts;
-    if (p.key === "husband" || p.key === "wives") return rd.sp;
-    if (p.fard) { const [a, b] = String(p.fard).split("/"); return (BigInt(a) * rd.B) / BigInt(b || "1"); }
-    return p.parts;
+    const cnt = BigInt(st.per.filter((q: any) => q.key === p.key).length || 1);
+    let grp: bigint | null = null;
+    if (p.key === "husband" || p.key === "wives") grp = rd.sp;
+    else if (p.fard) { const [a, b] = String(p.fard).split("/"); grp = (BigInt(a) * rd.B) / BigInt(b || "1"); }
+    return grp !== null && grp % cnt === BigInt(0) ? grp / cnt : p.parts;
   };
   const boxOf = (st: any, p: any): string[] => {
     if (st.index === 1) { const n = radN(st, p); return n === p.parts ? [String(p.parts)] : [String(n), String(p.parts)]; }
