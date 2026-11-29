@@ -78,7 +78,14 @@ function solve(m: MasalaDef) {
       }
     }
   } catch { radd = null; }
-  return { tasheeh: BigInt(r.tashih), asl: r.asl as number, awl: (r.awl ?? null) as number | null, per, radd };
+  // Book rule: when only asaba inherit, the masala is the number of heads (son = 2, daughter = 1, equal males = 1 each), not doubled.
+  let tash = BigInt(r.tashih), aslN = r.asl as number;
+  const pos = per.filter((p: any) => p.parts > BigInt(0));
+  if (pos.length > 0 && !radd && pos.every((p: any) => p.asaba && !p.fard)) {
+    let G = BigInt(0); for (const p of pos) G = gcd(G, p.parts);
+    if (G > BigInt(1) && tash % G === BigInt(0) && aslN % Number(G) === 0) { for (const p of per as any[]) p.parts = p.parts / G; tash = tash / G; aslN = aslN / Number(G); }
+  }
+  return { tasheeh: tash, asl: aslN, awl: (r.awl ?? null) as number | null, per, radd };
 }
 
 export function computeMunasakha(masalas: MasalaDef[], persons: Person[]): MunResult {
