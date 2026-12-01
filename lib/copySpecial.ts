@@ -6,7 +6,7 @@ export interface CopySpecial {
   mode: string; modeKhuntha: string; modeHamal: string;
   role: string; roleChild: string; roleGrandchild: string; roleFull: string; roleCons: string; roleUterine: string;
   method: string; mLeast: string; mAvg: string;
-  hold: string; h1: string; h4: string;
+  hold: string; h1: string; h2: string; h3: string; h4: string;
   calc: string; reset: string;
   heir: string; ifMale: string; ifFemale: string; share: string; parts: string; amount: string;
   khunthaWord: string; hamalWord: string; heldWord: string;
@@ -21,7 +21,7 @@ export const copySpecial: Record<Lang, CopySpecial> = {
     mode: "کیا شامل کرنا ہے؟", modeKhuntha: "خنثیٰ مشکل (ایک وارث)", modeHamal: "حمل (پیٹ میں بچہ)",
     role: "وہ میت کا کیا لگتا ہے؟", roleChild: "اولاد (بیٹا/بیٹی)", roleGrandchild: "پوتا/پوتی", roleFull: "حقیقی بھائی/بہن", roleCons: "علاتی بھائی/بہن (باپ شریک)", roleUterine: "اخیافی بھائی/بہن (ماں شریک)",
     method: "خنثیٰ کا حصہ کس قول پر؟", mLeast: "دونوں میں کم حصہ، باقی روک کر (امام ابوحنیفہ اور صاحبین — فتویٰ)", mAvg: "دونوں کا آدھا (شعبی/ابن عباس، امام محمد کی تخریج)",
-    hold: "حمل میں کتنے بچوں کا حصہ روکا جائے؟", h1: "ایک بچے کا (ابو یوسف بروایت خصاف — کتاب: وعلیہ الفتویٰ)", h4: "چار بچوں کا (امام ابوحنیفہ کی روایت — کتاب کی مثال)",
+    hold: "حمل میں کتنے بچوں کا حصہ روکا جائے؟", h1: "ایک بچے کا (ابو یوسف بروایت خصاف — کتاب: وعلیہ الفتویٰ)", h2: "دو بچوں کا (حسن اور ابو یوسف کی ایک روایت، ہشام کی روایت)", h3: "تین بچوں کا (امام محمد رحمہ اللہ)", h4: "چار بچوں کا (امام ابوحنیفہ کی روایت — کتاب کی مثال)",
     calc: "حصے نکالیں", reset: "صاف کریں",
     heir: "وارث", ifMale: "مرد ہو تو", ifFemale: "عورت ہو تو", share: "ابھی ملنے والا حصہ", parts: "سہام", amount: "رقم",
     khunthaWord: "خنثیٰ", hamalWord: "حمل", heldWord: "موقوف",
@@ -38,7 +38,7 @@ export const copySpecial: Record<Lang, CopySpecial> = {
     mode: "क्या जोड़ना है?", modeKhuntha: "खुन्सा मुश्किल (एक वारिस)", modeHamal: "हम्ल (पेट में बच्चा)",
     role: "वह मय्यत का क्या लगता है?", roleChild: "औलाद (बेटा/बेटी)", roleGrandchild: "पोता/पोती", roleFull: "सगा भाई/बहन", roleCons: "अल्लाती भाई/बहन (बाप शरीक)", roleUterine: "अख़्याफ़ी भाई/बहन (माँ शरीक)",
     method: "खुन्सा का हिस्सा किस क़ौल पर?", mLeast: "दोनों में कम हिस्सा, बाक़ी रोककर (इमाम अबू हनीफ़ा और साहिबैन — फ़तवा)", mAvg: "दोनों का आधा (शअबी/इब्ने अब्बास, इमाम मुहम्मद की तख़रीज)",
-    hold: "हम्ल में कितने बच्चों का हिस्सा रोका जाए?", h1: "एक बच्चे का (अबू यूसुफ़ ब-रिवायते ख़स्साफ़ — किताब: व-अलैहिल फ़तवा)", h4: "चार बच्चों का (इमाम अबू हनीफ़ा की रिवायत — किताब की मिसाल)",
+    hold: "हम्ल में कितने बच्चों का हिस्सा रोका जाए?", h1: "एक बच्चे का (अबू यूसुफ़ ब-रिवायते ख़स्साफ़ — किताब: व-अलैहिल फ़तवा)", h2: "दो बच्चों का (हसन और अबू यूसुफ़ की एक रिवायत, हिशाम की रिवायत)", h3: "तीन बच्चों का (इमाम मुहम्मद रह.)", h4: "चार बच्चों का (इमाम अबू हनीफ़ा की रिवायत — किताब की मिसाल)",
     calc: "हिस्से निकालें", reset: "साफ़ करें",
     heir: "वारिस", ifMale: "मर्द हो तो", ifFemale: "औरत हो तो", share: "अभी मिलने वाला हिस्सा", parts: "सहाम", amount: "रक़म",
     khunthaWord: "खुन्सा", hamalWord: "हम्ल", heldWord: "मौक़ूफ़",
@@ -55,7 +55,7 @@ export const copySpecial: Record<Lang, CopySpecial> = {
     mode: "Kya jodna hai?", modeKhuntha: "Khunsa mushkil (ek waris)", modeHamal: "Hamal (pet mein bachcha)",
     role: "Woh mayyit ka kya lagta hai?", roleChild: "Aulaad (beta/beti)", roleGrandchild: "Pota/Poti", roleFull: "Haqeeqi bhai/behen", roleCons: "Allaati bhai/behen (baap shareek)", roleUterine: "Akhyafi bhai/behen (maa shareek)",
     method: "Khunsa ka hissa kis qaul par?", mLeast: "Dono mein kam hissa, baaqi rokkar (Imam Abu Hanifa aur Sahibain — fatwa)", mAvg: "Dono ka aadha (Sha'bi/Ibn Abbas, Imam Muhammad ki takhreej)",
-    hold: "Hamal mein kitne bachchon ka hissa roka jaaye?", h1: "Ek bachche ka (Abu Yusuf ba-riwayat Khassaf — kitab: wa-alayhil fatwa)", h4: "Chaar bachchon ka (Imam Abu Hanifa ki riwayat — kitab ki misaal)",
+    hold: "Hamal mein kitne bachchon ka hissa roka jaaye?", h1: "Ek bachche ka (Abu Yusuf ba-riwayat Khassaf — kitab: wa-alayhil fatwa)", h2: "Do bachchon ka (Hasan aur Abu Yusuf ki ek riwayat, Hisham ki riwayat)", h3: "Teen bachchon ka (Imam Muhammad RA)", h4: "Chaar bachchon ka (Imam Abu Hanifa ki riwayat — kitab ki misaal)",
     calc: "Hisse nikalein", reset: "Saaf karein",
     heir: "Waris", ifMale: "Mard ho to", ifFemale: "Aurat ho to", share: "Abhi milne wala hissa", parts: "Siham", amount: "Raqam",
     khunthaWord: "Khunsa", hamalWord: "Hamal", heldWord: "Mauqoof",
@@ -72,7 +72,7 @@ export const copySpecial: Record<Lang, CopySpecial> = {
     mode: "What to add?", modeKhuntha: "Khuntha mushkil (one heir)", modeHamal: "Unborn child (pregnancy)",
     role: "How is this person related to the deceased?", roleChild: "Child (son/daughter)", roleGrandchild: "Grandchild (via son)", roleFull: "Full brother/sister", roleCons: "Half-sibling, same father", roleUterine: "Half-sibling, same mother",
     method: "Which opinion for the khuntha's share?", mLeast: "The lesser of the two, the rest held back (Abu Hanifa and his companions — the fatwa)", mAvg: "Half of the two (Sha'bi/Ibn Abbas, as Imam Muhammad derives it)",
-    hold: "How many children's share is held back?", h1: "One child (Abu Yusuf via Khassaf — the book: \"the fatwa is on it\")", h4: "Four children (Abu Hanifa's narration — the book's worked example)",
+    hold: "How many children's share is held back?", h1: "One child (Abu Yusuf via Khassaf — the book: \"the fatwa is on it\")", h2: "Two children (one narration of Hasan and Abu Yusuf, via Hisham)", h3: "Three children (Imam Muhammad)", h4: "Four children (Abu Hanifa's narration — the book's worked example)",
     calc: "Calculate", reset: "Clear",
     heir: "Heir", ifMale: "If male", ifFemale: "If female", share: "Share now", parts: "Parts", amount: "Amount",
     khunthaWord: "Khuntha", hamalWord: "Unborn child", heldWord: "Held",
