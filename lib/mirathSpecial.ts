@@ -40,7 +40,7 @@ export const ROLE_PAIRS: Record<SpecialRole, [HeirKey, HeirKey]> = {
 
 export type SpecialKind = "khuntha" | "hamal";
 export type KhunthaMethod = "least" | "average";
-export type HamalHold = 1 | 4;
+export type HamalHold = 1 | 2 | 3 | 4;
 
 export interface SpecialInput {
   kind: SpecialKind;
