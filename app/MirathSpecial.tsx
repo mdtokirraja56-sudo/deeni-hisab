@@ -27,7 +27,7 @@ export function MirathSpecial({ lang, gender, heirs, money, distributable }: { l
   const b = B[lang];
   const [role, setRole] = useState<SpecialRole>("child");
   const [method, setMethod] = useState<KhunthaMethod>("least");
-  const [hold, setHold] = useState<"1" | "4">("1");
+  const [hold, setHold] = useState<"1" | "2" | "3" | "4">("1");
   const [area, setArea] = useState("");
   const [unit, setUnit] = useState("");
   const [res, setRes] = useState<SpecialResult | null>(null);
@@ -52,10 +52,10 @@ export function MirathSpecial({ lang, gender, heirs, money, distributable }: { l
         <Choice label={t.mode} value={kind} onChange={(v) => { setKind(v); setRes(null); setResB(null); }} options={[{ id: "khuntha" as Kind, text: t.modeKhuntha }, { id: "hamal" as Kind, text: t.modeHamal }, { id: "both" as Kind, text: b.mode }]} />
         <Choice label={kind === "both" ? b.roleK : t.role} value={role} onChange={(v) => { setRole(v); setRes(null); setResB(null); }} options={[{ id: "child", text: t.roleChild }, { id: "grandchild", text: t.roleGrandchild }, { id: "fullSibling", text: t.roleFull }, { id: "consanguineSibling", text: t.roleCons }, { id: "uterineSibling", text: t.roleUterine }]} />
         {kind === "both" && <Choice label={b.roleH} value={role2} onChange={(v) => { setRole2(v); setResB(null); }} options={[{ id: "child", text: t.roleChild }, { id: "grandchild", text: t.roleGrandchild }, { id: "fullSibling", text: t.roleFull }, { id: "consanguineSibling", text: t.roleCons }, { id: "uterineSibling", text: t.roleUterine }]} />}
-        {kind === "both" ? <Choice label={t.hold} value={hold} onChange={(v) => { setHold(v); setResB(null); }} options={[{ id: "1", text: t.h1 }, { id: "4", text: t.h4 }]} />
+        {kind === "both" ? <Choice label={t.hold} value={hold} onChange={(v) => { setHold(v); setResB(null); }} options={[{ id: "1", text: t.h1 }, { id: "2", text: t.h2 }, { id: "3", text: t.h3 }, { id: "4", text: t.h4 }]} />
           : kind === "khuntha"
           ? <Choice label={t.method} value={method} onChange={(v) => { setMethod(v); setRes(null); }} options={[{ id: "least", text: t.mLeast }, { id: "average", text: t.mAvg }]} />
-          : <Choice label={t.hold} value={hold} onChange={(v) => { setHold(v); setRes(null); }} options={[{ id: "1", text: t.h1 }, { id: "4", text: t.h4 }]} />}
+          : <Choice label={t.hold} value={hold} onChange={(v) => { setHold(v); setRes(null); }} options={[{ id: "1", text: t.h1 }, { id: "2", text: t.h2 }, { id: "3", text: t.h3 }, { id: "4", text: t.h4 }]} />}
         <Note>{kind === "both" ? b.note : kind === "khuntha" ? t.khunthaNote : t.hamalNote}</Note>
         <div className="grid gap-3 sm:grid-cols-2">
           <button type="button" onClick={calc} className="rounded-2xl bg-deen px-5 py-4 text-sm font-extrabold text-white shadow">{t.calc}</button>
@@ -128,4 +128,4 @@ export function MirathSpecial({ lang, gender, heirs, money, distributable }: { l
       </div>}
     </section>
   );
-      }
+}
